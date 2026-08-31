@@ -1,15 +1,11 @@
 # TESS M-Dwarf Flare and Rotation Analysis
-Over the summer of 2026, I did an independent astronomy research project analyzing stellar flare activity in nearby M-dwarf stars using TESS data. 
 
-With Python, I wrote code that downloads and analyzes TESS light curve data for nearby M-dwarf flare stars to study their flare activity and rotation. It pulls all the available TESS sectors for a star from MAST, flattens each sector separately to remove long-term trends, and masks out cadences that got messed up by scattered light.
+Over the summer of 2026, I did an independent astronomy research project analyzing stellar flare activity and rotation in a sample of nearby M-dwarf stars using data from NASA's Transiting Exoplanet Survey Satellite (TESS).
 
-I also added a step that checks each sector's noise level against the median for the star. If a sector is way noisier than the rest, it gets automatically excluded, and if it's borderline, it just gets flagged for me to look at manually instead of trusting it blindly.
+Using Python, I wrote a pipeline that downloads and analyzes available TESS light curves for each star. It pulls observations from multiple TESS sectors through MAST and cleans each sector separately before combining the data. I also compared each sector's noise level against the star's other observations so I can exclude unusually noisy sectors before they impact anything.
 
-Once the data is cleaned, it finds individual flare events and calculates a flare rate per day based on the actual observed time, then fits a power law to the flare frequency distribution.
+The pipeline handles flares and rotation separately. For flares, it looks for short bursts in brightness, identifies individual flares, and uses the observation time to calculate a flare rate. If a star has enough flares, it also fits a power law to its flare frequency distribution. 
 
-It also runs a periodogram to search for the star's rotation period and bootstraps the uncertainty on that. But instead of just trusting the first result, it re-runs the period search separately on each sector and checks if they agree. If they don't, it marks the period as unconfirmed, which is what happened sad face.
+For rotation, it uses a Lomb-Scargle periodogram and bootstrap resampling to estimate the rotation period and its uncertainty. It also checks each TESS sector separately to see if they find the same period for it. If the sectors do not agree, the rotation period is marked as unconfirmed.
 
-Everything ends up in a summary table with baseline length, flare count and rate, rotation period, whether it was confirmed, and the flare distribution slope, all of which goes into my final research paper on this project, found below:
-
-Research paper:
-Still writing it!
+The final result produces a summary of each star's observation baseline, usable TESS sectors, flare count and flare rate, rotation period, confirmation status, and flare frequency distribution slope. I applied this to five well-known M dwarfs, including AD Leo, AU Mic, TRAPPIST-1, GJ 436, and Proxima Centauri, with the results all going into my final research paper on this project.
