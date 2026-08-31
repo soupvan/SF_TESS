@@ -120,7 +120,7 @@ def show_figure(filename_stub):
         os.makedirs(FIGDIR, exist_ok=True)
         path = f"{FIGDIR}/{filename_stub}.png"
         plt.savefig(path, dpi=150, bbox_inches="tight")
-        print("saved figures to {path}")
+        print(f"saved figures to {path}")
     plt.close()
 
 
